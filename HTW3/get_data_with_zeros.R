@@ -22,31 +22,31 @@ dat_spring <- subset(dat_season, Season == "Spring")
 # subset to sites of interest
 dat_loc = filter(dat_spring, Location %in% c("Browns Island","Decker Island","Ryer Island","Tule Red","Webb Tract Islands and Berms","Winter Island"))
 
-# Eurytemora only
-eury_dat <- subset(dat_loc, CommonName == c("Eurytemora affinis", "Eurytemora copepodid", "Eurytemora nauplii"))
+# Eurytemora adults only
+eury_dat <- subset(dat_loc, CommonName = "Eurytemora affinis")
 
 # zero data needs to be added
-all_samples <- unique(dat_loc[,c(4,6)])
-eury_samples <- unique(eury_dat[,c(4,6)])
+all_samples <- unique(dat_loc[,c(1,4,6)]) # VistNo adds 151
+eury_samples <- unique(eury_dat[,c(1,4,6)]) # VistNo adds 84
 
 all_samples$ID <- paste(all_samples$Location, all_samples$Date, sep = "")
-eury_samples$ID <- paste(eury_samples$Location, eury_samples$Date, sep = "") # 18 less
+eury_samples$ID <- paste(eury_samples$Location, eury_samples$Date, sep = "") # 134 less
 
 all_samples$CPUE = 0
 
 check <- merge(all_samples, eury_samples, by = "ID", all = TRUE) # there are zeros that need to be added
 
-check_filtered <- check[is.na(check$Location.y), ] # keep NAs from eury data
+check_filtered <- check[is.na(check$VisitNo.y), ] # keep NAs from eury data
 
-check_filtered <- check_filtered[,c(2:4)]
+check_filtered <- check_filtered[,c(2:5)]
 
-colnames(check_filtered) <- c("Location", "Date", "CPUE")
+colnames(check_filtered) <- c("VisitNo", "Location", "Date", "CPUE")
 
 # final data
 zeros <- setdiff(names(eury_dat), names(check_filtered))
 check_filtered[zeros] <- NA
 
-fin_dat <- rbind(eury_dat, check_filtered)
+fin_dat_revised <- rbind(eury_dat, check_filtered)
 
 write.csv(fin_dat, "pwr_dat.csv")
 
