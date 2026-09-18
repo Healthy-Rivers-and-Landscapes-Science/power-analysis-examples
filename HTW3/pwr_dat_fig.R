@@ -33,7 +33,8 @@ fin_dat %>%
     max_date = max(Date),
     sample_size = n(),
     mean(CPUE),
-    sd(CPUE)
+    sd(CPUE),
+    median(CPUE)
   )
 
 sd(fin_dat$CPUE) # 1272.856
@@ -43,6 +44,16 @@ RI_TR <- subset(fin_dat, Location == c("Ryer Island", "Tule Red"))
 BI_WI <- subset(fin_dat, Location == c("Browns Island", "Winter Island"))
 WI_DI <- subset(fin_dat, Location == c("Webb Tract Islands and Berms", "Decker Island"))
 
+RI <- subset(fin_dat, Location == "Ryer Island")
+TR <- subset(fin_dat, Location == "Tule Red")
+BI <- subset(fin_dat, Location == "Browns Island")
+WI <- subset(fin_dat, Location == "Winter Island")
+WT <- subset(fin_dat, Location == "Webb Tract Islands and Berms")
+DI <- subset(fin_dat, Location == "Decker Island")
+
+RI_TR <- rbind(RI, TR)
+BI_WI <- rbind(BI, WI)
+WT_DI <- rbind(WT, DI)
 
 p1 <-  ggplot(RI_TR, aes(x = Location, y = CPUE, fill = Location)) +
   geom_boxplot() +
