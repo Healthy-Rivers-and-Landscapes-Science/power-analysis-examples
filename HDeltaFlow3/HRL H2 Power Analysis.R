@@ -908,7 +908,7 @@ survey_results$`SLS`$power%>%
   scale_x_continuous(limits = c(0,20000))
 
 
-cowplot::plot_grid(
+reportFig <- cowplot::plot_grid(
 survey_results$`20mm`$power %>%
   filter(mde_m<25000)%>%
   mutate(shift_km=as_factor(shift_m/1000))%>%
@@ -938,6 +938,15 @@ survey_results$`SLS`$power %>%
   geom_hline(yintercept=6,linetype="dashed")
 
 )
+
+ggsave(
+  "HRL_DeltaFlow3_fig.png",
+  reportFig,
+  width = 8,
+  height = 4,
+  dpi = 300
+)
+
 
 survey_results$`20mm`$power %>%
   mutate(shift_m=as_factor(shift_m/1000))%>%
