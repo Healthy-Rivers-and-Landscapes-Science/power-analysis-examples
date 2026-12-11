@@ -1,0 +1,14 @@
+keyword	keywordThesaurus
+chinook salmon	
+Oncorhynchus tshawytscha	
+juvenile salmon	
+survival	
+acoustic telemetry	
+power analysis	
+sample size	
+simulation	
+Cormack-Jolly-Seber	
+pulse flow	
+California	
+Central Valley	
+Healthy Rivers and Landscapes	

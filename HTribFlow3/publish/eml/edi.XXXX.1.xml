@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="edi.XXXX.1" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="edi">
+  <access authSystem="https://pasta.edirepository.org/authentication" order="allowFirst" scope="document">
+    <allow>
+      <principal>uid=,o=EDI,dc=edirepository,dc=org</principal>
+      <permission>all</permission>
+    </allow>
+    <allow>
+      <principal>public</principal>
+      <permission>read</permission>
+    </allow>
+  </access>
+  <dataset>
+    <title>Acoustic telemetry sample size lookup table for juvenile salmon survival power analysis</title>
+    <creator>
+      <individualName>
+        <givenName>Cyril</givenName>
+        <surName>Michel</surName>
+      </individualName>
+      <organizationName>University of California, Santa Cruz</organizationName>
+      <electronicMailAddress>cyril.michel@noaa.gov</electronicMailAddress>
+    </creator>
+    <pubDate>2026-12-11</pubDate>
+    <abstract>
+      <para>Determining an appropriate release group size is an important part of designing an acoustic telemetry study to detect a change in juvenile salmon survival between a control and an impact release group, such as survival associated with a spring pulse flow or a habitat action. Appropriate sample sizes depend on the baseline (control) survival rate, the new (impact) survival rate, and the detection efficiency of the telemetry receivers. This dataset is a lookup table of simulation results that can be used to select a release group size without performing a new power analysis. For every combination of control survival (0.05 to 0.9 in increments of 0.05) and impact survival (0.1 to 0.95 in increments of 0.05, always greater than the control survival), individual encounter histories were simulated 100 times for each of ten release group sizes (100, 200, 300, 400, 500, 600, 800, 1000, 1500, and 3000 fish per release group). Encounter histories were simulated for a two-reach system with a detection efficiency of 0.95 at both detection gates and a survival of 0.95 in the reach between the gates. Survival of each release group was estimated with a Cormack-Jolly-Seber model, and a simulation was counted as detecting a significant increase in survival when the lower 95% confidence limit of the treatment effect was above zero. For each combination, the table reports the number of simulations that detected a significant increase (divided by the number of simulations, this is the statistical power) and the mean and 95% range of the estimated control and impact survival across simulations. These data were published to support the Healthy Rivers and Landscapes Program.
+</para>
+    </abstract>
+    <keywordSet>
+      <keyword>chinook salmon</keyword>
+      <keyword>Oncorhynchus tshawytscha</keyword>
+      <keyword>juvenile salmon</keyword>
+      <keyword>survival</keyword>
+      <keyword>acoustic telemetry</keyword>
+      <keyword>power analysis</keyword>
+      <keyword>sample size</keyword>
+      <keyword>simulation</keyword>
+      <keyword>Cormack-Jolly-Seber</keyword>
+      <keyword>pulse flow</keyword>
+      <keyword>California</keyword>
+      <keyword>Central Valley</keyword>
+      <keyword>Healthy Rivers and Landscapes</keyword>
+    </keywordSet>
+    <intellectualRights>
+      <para>This information is released under the Creative Commons license - Attribution - CC BY (https://creativecommons.org/licenses/by/4.0/). The consumer of these data ("Data User" herein) is required to cite it appropriately in any publication that results from its use. The Data User should realize that these data may be actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. The Data User is urged to contact the authors of these data if any questions about methodology or results occur. Where appropriate, the Data User is encouraged to consider collaboration or co-authorship with the authors. The Data User should realize that misinterpretation of data may occur if used out of context of the original study. While substantial efforts are made to ensure the accuracy of data and associated documentation, complete accuracy of data sets cannot be guaranteed. All data are made available "as is." The Data User should be aware, however, that data are updated periodically and it is the responsibility of the Data User to check for new versions of the data. The data authors and the repository where these data were obtained shall not be liable for damages resulting from any use or misinterpretation of the data. Thank you.
+</para>
+    </intellectualRights>
+    <coverage>
+      <taxonomicCoverage>
+        <taxonomicClassification>
+          <taxonRankValue>Oncorhynchus tshawytscha</taxonRankValue>
+        </taxonomicClassification>
+      </taxonomicCoverage>
+    </coverage>
+    <maintenance>
+      <description>Complete. These simulation results are not expected to be updated.</description>
+    </maintenance>
+    <contact>
+      <individualName>
+        <givenName>Cyril</givenName>
+        <surName>Michel</surName>
+      </individualName>
+      <organizationName>University of California, Santa Cruz</organizationName>
+      <electronicMailAddress>cyril.michel@noaa.gov</electronicMailAddress>
+    </contact>
+    <methods>
+      <methodStep>
+        <description>
+          <para>
+    Determining appropriate sample sizes is an important consideration
+    when designing a study meant to detect survival changes between
+    control and impact release groups. Appropriate sample sizes depend
+    on several factors, including the baseline (control) survival rate,
+    the new (impact) survival rate, and the detection efficiency of the
+    telemetry receivers. The Healthy Rivers and Landscapes program will
+    implement telemetry monitoring projects across a range of control
+    survival rates and a range of expected changes in survival, so a
+    series of lookup tables was generated to guide the selection of
+    release group size without performing new analyses.
+  </para>
+          <para>
+    For every combination of control survival rate (0.05 to 0.9 in
+    increments of 0.05) and impact survival rate (0.1 to 0.95 in
+    increments of 0.05, where the impact survival rate is greater than
+    the control survival rate), individual encounter histories were
+    simulated 100 times for each of the following sample sizes (fish per
+    release group): 100, 200, 300, 400, 500, 600, 800, 1000, 1500, and
+    3000.
+  </para>
+          <para>
+    Encounter histories were simulated for a two-reach system. Reach 1,
+    between fish release and the first detection gate, is the reach of
+    interest. Reach 2, between the first and second detection gates, has
+    a survival rate of 0.95. Both detection gates have a detection
+    efficiency of 0.95, and each gate is a dual receiver gate at the end
+    of its reach.
+  </para>
+          <para>
+    For each simulation, maximum-likelihood estimates of release group
+    specific survival were obtained with a Cormack-Jolly-Seber model
+    using the “marked” package in R. Survival in reach 1, on the logit
+    scale, was expressed as a linear function of an intercept and a
+    treatment indicator variable. The treatment indicator was coded as 0
+    for fish in the control release group and 1 for fish in the impact
+    release group. If the lower 95% confidence limit of the parameter
+    estimate for the treatment indicator was above zero, the simulation
+    was considered to have detected a significant increase in survival
+    of the impact release group compared to the control release group.
+  </para>
+          <para>
+    For each combination of control survival, impact survival, and
+    sample size, the table gives the number of simulations that detected
+    a significant increase (num_signif_simuls) out of the total number
+    of simulations (num_simuls), so that num_signif_simuls divided by
+    num_simuls is the statistical power. It also gives the mean
+    estimated survival of each release group across the simulations and
+    the 0.025 and 0.975 percentiles of those estimates.
+  </para>
+          <para>
+    Consider a study in a reach where existing telemetry data indicate a
+    control survival of approximately 0.5 and a flow or habitat action
+    is expected to increase survival to 0.65. In the rows with
+    control_surv_simul = 0.5 and impact_surv_simul = 0.65, a significant
+    increase was detected in 53 of 100 simulations (53%) with 100 fish
+    per release group and in 90 of 100 simulations (90%) with 200 fish
+    per release group. To have a high probability of detecting a
+    survival gain of this size, release groups should include at least
+    200 tagged fish, or at least 400 tagged fish in total for a single
+    control and a single impact release group.
+  </para>
+        </description>
+      </methodStep>
+    </methods>
+    <dataTable>
+      <entityName>Acoustic telemetry sample size lookup</entityName>
+      <entityDescription>Simulation results for the number of fish needed per release group to detect an increase in juvenile salmon survival between a control and an impact release group, for combinations of control survival (0.05-0.9), impact survival (0.1-0.95), and release group sample size (100-3000), with 100 simulations per combination. Assumes a dual receiver gate at the end of the reach, a detection efficiency of 0.95 at both gates, and a survival of 0.95 between the gates.</entityDescription>
+      <physical>
+        <objectName>acoustic_telemetry_sample_size_lu.csv</objectName>
+        <size unit="bytes">147827</size>
+        <authentication method="MD5">f5082f612638dc59436f4bbe01a2b964</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>control_surv_simul</attributeName>
+          <attributeDefinition>The baseline (control) survival rate used to create the simulated data, ranging from 0.05 to 0.9 in increments of 0.05.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.05</minimum>
+                  <maximum exclusive="false">0.9</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>impact_surv_simul</attributeName>
+          <attributeDefinition>The treatment (impact) survival rate used to create the simulated data, ranging from 0.1 to 0.95 in increments of 0.05. Always greater than control_surv_simul.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.1</minimum>
+                  <maximum exclusive="false">0.95</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>samplesize</attributeName>
+          <attributeDefinition>The number of fish released per release group (control and impact release groups each have this many fish).</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>natural</numberType>
+                <bounds>
+                  <minimum exclusive="false">100</minimum>
+                  <maximum exclusive="false">3000</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>num_signif_simuls</attributeName>
+          <attributeDefinition>The number of simulations that estimated a significant increase in survival of the impact release group compared to the control release group (lower 95% confidence limit of the treatment effect above zero). Divide by num_simuls to get the proportion of significant simulations (statistical power).</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>natural</numberType>
+                <bounds>
+                  <minimum exclusive="false">4</minimum>
+                  <maximum exclusive="false">100</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>num_simuls</attributeName>
+          <attributeDefinition>The total number of simulations run for the combination of control_surv_simul, impact_surv_simul, and samplesize.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>natural</numberType>
+                <bounds>
+                  <minimum exclusive="false">100</minimum>
+                  <maximum exclusive="false">100</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>control_surv_est</attributeName>
+          <attributeDefinition>The mean estimated survival of the control release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.047</minimum>
+                  <maximum exclusive="false">0.903</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>control_surv_est_lci</attributeName>
+          <attributeDefinition>The 0.025 percentile of the estimated survival of the control release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.01</minimum>
+                  <maximum exclusive="false">0.889</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>control_surv_est_uci</attributeName>
+          <attributeDefinition>The 0.975 percentile of the estimated survival of the control release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.056</minimum>
+                  <maximum exclusive="false">0.948</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>impact_surv_est</attributeName>
+          <attributeDefinition>The mean estimated survival of the impact release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.097</minimum>
+                  <maximum exclusive="false">0.955</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>impact_surv_est_lci</attributeName>
+          <attributeDefinition>The 0.025 percentile of the estimated survival of the impact release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.046</minimum>
+                  <maximum exclusive="false">0.944</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>impact_surv_est_uci</attributeName>
+          <attributeDefinition>The 0.975 percentile of the estimated survival of the impact release group across all simulations.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.11</minimum>
+                  <maximum exclusive="false">0.991</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+      </attributeList>
+      <numberOfRecords>1710</numberOfRecords>
+    </dataTable>
+  </dataset>
+  <additionalMetadata>
+    <metadata>
+      <emlEditor>
+        <app>EMLassemblyline</app>
+        <release>3.6.0</release>
+      </emlEditor>
+    </metadata>
+  </additionalMetadata>
+</eml:eml>
