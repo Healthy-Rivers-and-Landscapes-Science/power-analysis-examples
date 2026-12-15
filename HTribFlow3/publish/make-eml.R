@@ -20,7 +20,7 @@ path_metadata <- here("HTribFlow3", "publish", "metadata")
 path_data     <- here("HTribFlow3", "data", "publish")   # files that get published
 path_eml      <- here("HTribFlow3", "publish", "eml")
 
-edi_number <- "edi.XXXX.1"  # TODO: package id for this new data package (scope.identifier.revision)
+edi_number <- "edi.2538.1"  #package id for this new data package (scope.identifier.revision)
 title <- "Acoustic telemetry sample size lookup table for juvenile salmon survival power analysis"  # TODO: confirm title
 maintenance <- "Complete. These simulation results are not expected to be updated."  # TODO: confirm
 
@@ -61,8 +61,9 @@ read_csv(file.path(path_metadata, "personnel", "personnel.csv"), show_col_types 
               sep = "\t", row.names = FALSE, quote = FALSE, na = "")
 
 ### Make the EML ----
-# No temporal or geographic coverage: the data are simulation results that are not
-# tied to a date range or a location.
+# No temporal coverage: the data are simulation results that are not tied to a date
+# range. Geographic coverage (Central Valley, California) comes from
+# metadata/geographic_coverage.txt.
 make_eml(
   path = path_metadata,
   data.path = path_data,

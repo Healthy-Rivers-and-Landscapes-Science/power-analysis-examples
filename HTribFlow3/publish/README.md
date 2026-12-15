@@ -16,17 +16,17 @@ and checked by `qc/qc-data.R`.
 - **EDI package id is not set.** `edi_number` is `edi.XXXX.1` in `make-eml.R` and
   `publish-data.R` (both stop until it is set). `publish-data.R` uses
   `publish_type = "new"` and the `staging` environment.
-- **Personnel** (`personnel.txt`, `personnel/personnel.csv`, same people): only
-  Cyril Michel (creator and contact), taken from the documentation. His
-  affiliation is "University of California, Santa Cruz" (the documentation also
-  lists NOAA Fisheries); no ORCID. Add anyone else who should be a creator, a PI
-  and the funding agency/number (EMLassemblyline flags the missing PI as
-  optional).
-- **Geographic and temporal coverage are left out on purpose.** The data are
-  simulation results, not tied to a place or dates, so there is no
-  `geographic_coverage.txt` and `make-eml.R` passes no temporal coverage.
-  EMLassemblyline warns that geographic coverage is "recommended"; add the file
-  (e.g. a Central Valley bounding box) if EDI or the HRL program wants one.
+- **Personnel** (`personnel.txt`, `personnel/personnel.csv`, same people): Cyril
+  Michel as creator, PI, and contact (EMLassemblyline requires at least one
+  contact, so he is listed for that role too; change it if someone else should be
+  the contact). Taken from the documentation: affiliation is "University of
+  California, Santa Cruz" (the documentation also lists NOAA Fisheries); no
+  ORCID. Funding agency/number are blank.
+- **Geographic coverage** is the Central Valley, California (`geographic_coverage.txt`).
+  The bounding box (N 40.6, S 35.0, E -118.5, W -122.6) is an approximate box
+  around the valley; adjust it if you want something tighter. **Temporal coverage
+  is left out on purpose**: the data are simulation results with no date range
+  (EMLassemblyline lists it as optional).
 - **Title and maintenance statement** (arguments in `make-eml.R`) are drafts.
 - **Methods** are adapted from `data/raw/HRL Telemetry Sample Size Power Analysis_documentation.docx`.
   `methods.docx` has no headings on purpose: EML does not accept Word headings
