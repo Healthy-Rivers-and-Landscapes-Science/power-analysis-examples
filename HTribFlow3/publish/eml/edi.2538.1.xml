@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="edi.XXXX.1" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="edi">
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="edi.2538.1" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="edi">
   <access authSystem="https://pasta.edirepository.org/authentication" order="allowFirst" scope="document">
     <allow>
       <principal>uid=,o=EDI,dc=edirepository,dc=org</principal>
@@ -20,10 +20,9 @@
       <organizationName>University of California, Santa Cruz</organizationName>
       <electronicMailAddress>cyril.michel@noaa.gov</electronicMailAddress>
     </creator>
-    <pubDate>2026-12-11</pubDate>
+    <pubDate>2026-12-17</pubDate>
     <abstract>
-      <para>Determining an appropriate release group size is an important part of designing an acoustic telemetry study to detect a change in juvenile salmon survival between a control and an impact release group, such as survival associated with a spring pulse flow or a habitat action. Appropriate sample sizes depend on the baseline (control) survival rate, the new (impact) survival rate, and the detection efficiency of the telemetry receivers. This dataset is a lookup table of simulation results that can be used to select a release group size without performing a new power analysis. For every combination of control survival (0.05 to 0.9 in increments of 0.05) and impact survival (0.1 to 0.95 in increments of 0.05, always greater than the control survival), individual encounter histories were simulated 100 times for each of ten release group sizes (100, 200, 300, 400, 500, 600, 800, 1000, 1500, and 3000 fish per release group). Encounter histories were simulated for a two-reach system with a detection efficiency of 0.95 at both detection gates and a survival of 0.95 in the reach between the gates. Survival of each release group was estimated with a Cormack-Jolly-Seber model, and a simulation was counted as detecting a significant increase in survival when the lower 95% confidence limit of the treatment effect was above zero. For each combination, the table reports the number of simulations that detected a significant increase (divided by the number of simulations, this is the statistical power) and the mean and 95% range of the estimated control and impact survival across simulations. These data were published to support the Healthy Rivers and Landscapes Program.
-</para>
+      <para>To ensure the Science Plan is as robust as possible for evaluating Healthy Rivers and Landscapes Program, the Science Committee voluntarily submitted its Science Plan to an independent expert review, facilitated by the Delta Science Program. This review engaged three professional scientists who shared their expertise on decision science, Central Valley Chinook salmon populations, and Sacramento-San Joaquin Delta environmental monitoring and food web ecology. The review charge, reviewer information, review materials, and all correspondence for the review are available on the Delta Science Program webpage for the Healthy Rivers and Landscapes Science Plan Independent Peer Review. In response to this review, the Science Plan has been revised to included power analyses, as examples for science planning support, across six hypotheses that represent a range of metrics and sampling designs. These look-up tables are responsive to hypothesis TribFlow3 (Pulse flows provided during spring months will increase survival of downstream migrating juvenile Chinook salmon, as indicated by an increase in the survival rate of juvenile outmigration associated with pulse flow releases). In these tables capture-recapture data was simulated given different levels of survival gains that could be expected from a pulse flow. For every combination of control survival rate (ranging from 0.05 to 0.9 at 0.05 increments) by impact survival rate (ranging from 0.1 to 0.95 at 0.05 increments), individual encounter histories were simulated 100 times each for the following sample sizes (per release group): 100, 200, 300, 400, 500, 600, 800, 1000, 1500, 3000. These look-up tables are intended to be used by Science Committee members to determine the appropriate number of fish to tag when planning pulse flows and survival studies to evaluate the outcome of those pulse flows on Healthy Rivers and Landscapes participating tributaries.</para>
     </abstract>
     <keywordSet>
       <keyword>chinook salmon</keyword>
@@ -45,6 +44,15 @@
 </para>
     </intellectualRights>
     <coverage>
+      <geographicCoverage>
+        <geographicDescription>Central Valley, California</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-122.6</westBoundingCoordinate>
+          <eastBoundingCoordinate>-118.5</eastBoundingCoordinate>
+          <northBoundingCoordinate>40.6</northBoundingCoordinate>
+          <southBoundingCoordinate>35.0</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
       <taxonomicCoverage>
         <taxonomicClassification>
           <taxonRankValue>Oncorhynchus tshawytscha</taxonRankValue>
@@ -66,70 +74,87 @@
       <methodStep>
         <description>
           <para>
+    HRL Telemetry Sample Size Power Analysis
+  </para>
+          <para>
+    Cyril Michel, UC Santa Cruz and NOAA Fisheries,
+    cyril.michel@noaa.gov
+  </para>
+          <para>
     Determining appropriate sample sizes is an important consideration
     when designing a study meant to detect survival changes between
     control and impact release groups. Appropriate sample sizes depend
-    on several factors, including the baseline (control) survival rate,
+    on several factors, including baseline (or control) survival rate,
     the new (impact) survival rate, and the detection efficiency of the
-    telemetry receivers. The Healthy Rivers and Landscapes program will
-    implement telemetry monitoring projects across a range of control
-    survival rates and a range of expected changes in survival, so a
-    series of lookup tables was generated to guide the selection of
-    release group size without performing new analyses.
+    telemetry receivers. While custom power analyses can be performed
+    when these values are approximately known, the HRL program will
+    likely be implementing different telemetry monitoring projects
+    across a range of control survival rates and a range of expected
+    changes in survival, and as such, a series of lookup tables were
+    generated that can guide the selection of release group size without
+    performing new analyses.
   </para>
           <para>
-    For every combination of control survival rate (0.05 to 0.9 in
-    increments of 0.05) and impact survival rate (0.1 to 0.95 in
-    increments of 0.05, where the impact survival rate is greater than
-    the control survival rate), individual encounter histories were
-    simulated 100 times for each of the following sample sizes (fish per
-    release group): 100, 200, 300, 400, 500, 600, 800, 1000, 1500, and
-    3000.
+    For every combination of control survival rate (ranging from 0.05 to
+    0.9 at 0.05 increments) by impact survival rate (ranging from 0.1 to
+    0.95 at 0.05 increments), individual encounter histories were
+    simulated 100 times each for the following sample sizes (per release
+    group): 100, 200, 300, 400, 500, 600, 800, 1000, 1500, 3000. These
+    encounter histories were simulated assuming a 2-reach system, where
+    reach 1 (between fish release and first detection gate) is the reach
+    of interest, and reach 2 (between the first and second detection
+    gate) has a survival rate of 0.95, and both detection gates have a
+    detection rate of 0.95. For each simulation, maximum-likelihood
+    estimates of release group specific survival were estimated using a
+    Cormack-Jolly-Seber model within the “marked” package in R. Survival
+    in reach 1 (on the logit scale) is expressed as a linear function of
+    an intercept and a treatment indicator variable. The treatment
+    indicator was coded as 0 for fish assigned to the control release
+    group and 1 for fish assigned to the impact release group. If the
+    95% lower confidence interval of the parameter estimate for the
+    treatment indicator was above zero, the simulation was determined to
+    have detected a significant difference in survival between the
+    control and impact release groups.
   </para>
           <para>
-    Encounter histories were simulated for a two-reach system. Reach 1,
-    between fish release and the first detection gate, is the reach of
-    interest. Reach 2, between the first and second detection gates, has
-    a survival rate of 0.95. Both detection gates have a detection
-    efficiency of 0.95, and each gate is a dual receiver gate at the end
-    of its reach.
+    As an example of how to use the lookup table, let's assume that we
+    are designing a study in a river reach where existing telemetry data
+    indicates a baseline (i.e. control) survival of approximately 0.5
+    (i.e. 50%), and we anticipate that a flow or habitat action may
+    increase survival to 0.65 (i.e. 65%). We can filter the control
+    survival rate (control_surv_simul) column to 0.5 to get the results
+    of all simulations using a control survival of 0.5. Within those
+    rows, we can then focus on the simulations where treatment of impact
+    survival rate (impact_surv_simul) is 0.65.
   </para>
           <para>
-    For each simulation, maximum-likelihood estimates of release group
-    specific survival were obtained with a Cormack-Jolly-Seber model
-    using the “marked” package in R. Survival in reach 1, on the logit
-    scale, was expressed as a linear function of an intercept and a
-    treatment indicator variable. The treatment indicator was coded as 0
-    for fish in the control release group and 1 for fish in the impact
-    release group. If the lower 95% confidence limit of the parameter
-    estimate for the treatment indicator was above zero, the simulation
-    was considered to have detected a significant increase in survival
-    of the impact release group compared to the control release group.
-  </para>
-          <para>
-    For each combination of control survival, impact survival, and
-    sample size, the table gives the number of simulations that detected
-    a significant increase (num_signif_simuls) out of the total number
-    of simulations (num_simuls), so that num_signif_simuls divided by
-    num_simuls is the statistical power. It also gives the mean
-    estimated survival of each release group across the simulations and
-    the 0.025 and 0.975 percentiles of those estimates.
-  </para>
-          <para>
-    Consider a study in a reach where existing telemetry data indicate a
-    control survival of approximately 0.5 and a flow or habitat action
-    is expected to increase survival to 0.65. In the rows with
-    control_surv_simul = 0.5 and impact_surv_simul = 0.65, a significant
-    increase was detected in 53 of 100 simulations (53%) with 100 fish
-    per release group and in 90 of 100 simulations (90%) with 200 fish
-    per release group. To have a high probability of detecting a
-    survival gain of this size, release groups should include at least
-    200 tagged fish, or at least 400 tagged fish in total for a single
-    control and a single impact release group.
+    We can see that when the release group size is 100 (in the
+    samplesize column), we were able to detect a significant increase in
+    survival in 53 of the 100 simulations (i.e., 53%). However, when the
+    release group size is 200, we were able to detect a significant
+    increase in survival in 90 of the 100 simulations (i.e., 90%).
+    Therefore, to have a high probability of detecting survival gains in
+    a real-world study, it would be advised to have release groups
+    include at least 200 tagged fish. In other words, if a single
+    control and single impact release group was released, a total of at
+    least 400 tagged fish should be released in total.
   </para>
         </description>
       </methodStep>
     </methods>
+    <project>
+      <title>Acoustic telemetry sample size lookup table for juvenile salmon survival power analysis</title>
+      <personnel>
+        <individualName>
+          <givenName>Cyril</givenName>
+          <surName>Michel</surName>
+        </individualName>
+        <organizationName>University of California, Santa Cruz</organizationName>
+        <electronicMailAddress>cyril.michel@noaa.gov</electronicMailAddress>
+        <role>Principal Investigator</role>
+      </personnel>
+      <funding>No funding to report</funding>
+    </project>
     <dataTable>
       <entityName>Acoustic telemetry sample size lookup</entityName>
       <entityDescription>Simulation results for the number of fish needed per release group to detect an increase in juvenile salmon survival between a control and an impact release group, for combinations of control survival (0.05-0.9), impact survival (0.1-0.95), and release group sample size (100-3000), with 100 simulations per combination. Assumes a dual receiver gate at the end of the reach, a detection efficiency of 0.95 at both gates, and a survival of 0.95 between the gates.</entityDescription>

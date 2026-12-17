@@ -7,12 +7,12 @@
 library(hrlpub)
 library(here)
 
-edi_number <- "edi.XXXX.1"  # TODO: must match make-eml.R
+edi_number <- "edi.2538.1"  # must match make-eml.R
 
 if (grepl("X", edi_number)) stop("Set edi_number at the top of publish-data.R.", call. = FALSE)
 
-publish_data_edi(publish_type = "new",  # TODO: "update" for later versions of this package
+publish_data_edi(publish_type = "new",  # "update" for later versions of this package
                  edi_number = edi_number,
-                 publish_environment = "staging",  # TODO: "production" after the staging evaluation passes
+                 publish_environment = "production",  # TODO: "production" after the staging evaluation passes
                  # hrlpub's default looks in publish/eml at the project root
                  path_eml_file = here("HTribFlow3", "publish", "eml", paste0(edi_number, ".xml")))

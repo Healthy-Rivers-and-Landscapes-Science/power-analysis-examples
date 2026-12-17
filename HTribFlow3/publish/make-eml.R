@@ -21,8 +21,8 @@ path_data     <- here("HTribFlow3", "data", "publish")   # files that get publis
 path_eml      <- here("HTribFlow3", "publish", "eml")
 
 edi_number <- "edi.2538.1"  #package id for this new data package (scope.identifier.revision)
-title <- "Acoustic telemetry sample size lookup table for juvenile salmon survival power analysis"  # TODO: confirm title
-maintenance <- "Complete. These simulation results are not expected to be updated."  # TODO: confirm
+title <- "Acoustic telemetry sample size lookup table for juvenile salmon survival power analysis"
+maintenance <- "Complete. These simulation results are not expected to be updated."
 
 if (grepl("X", edi_number)) stop("Set edi_number at the top of make-eml.R.", call. = FALSE)
 
