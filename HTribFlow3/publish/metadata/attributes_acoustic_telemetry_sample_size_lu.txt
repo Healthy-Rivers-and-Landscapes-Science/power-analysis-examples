@@ -1,0 +1,12 @@
+attributeName	attributeDefinition	class	unit	dateTimeFormatString	missingValueCode	missingValueCodeExplanation
+control_surv_simul	The baseline (control) survival rate used to create the simulated data, ranging from 0.05 to 0.9 in increments of 0.05.	numeric	dimensionless			
+impact_surv_simul	The treatment (impact) survival rate used to create the simulated data, ranging from 0.1 to 0.95 in increments of 0.05. Always greater than control_surv_simul.	numeric	dimensionless			
+samplesize	The number of fish released per release group (control and impact release groups each have this many fish).	numeric	number			
+num_signif_simuls	The number of simulations that estimated a significant increase in survival of the impact release group compared to the control release group (lower 95% confidence limit of the treatment effect above zero). Divide by num_simuls to get the proportion of significant simulations (statistical power).	numeric	number			
+num_simuls	The total number of simulations run for the combination of control_surv_simul, impact_surv_simul, and samplesize.	numeric	number			
+control_surv_est	The mean estimated survival of the control release group across all simulations.	numeric	dimensionless			
+control_surv_est_lci	The 0.025 percentile of the estimated survival of the control release group across all simulations.	numeric	dimensionless			
+control_surv_est_uci	The 0.975 percentile of the estimated survival of the control release group across all simulations.	numeric	dimensionless			
+impact_surv_est	The mean estimated survival of the impact release group across all simulations.	numeric	dimensionless			
+impact_surv_est_lci	The 0.025 percentile of the estimated survival of the impact release group across all simulations.	numeric	dimensionless			
+impact_surv_est_uci	The 0.975 percentile of the estimated survival of the impact release group across all simulations.	numeric	dimensionless			
