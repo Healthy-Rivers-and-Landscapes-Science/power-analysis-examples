@@ -100,6 +100,7 @@ betterdat = group_by(mightbeit, SampleID_frp, Location, Date) %>%
 summary(mightbeit)
 hist(mightbeit$CPUE)
 #well, this seems odd
+reftest = filter(mightbeit, Location == "Ryer Island" & Date>= as.Date("2019/10/15") )
 ref <- subset(eury_spring_wzeros, Location == "Ryer Island" & Date>= as.Date("2019/10/15")) %>%
   mutate(logCPUE = log(CPUE +1))
 hist(ref$CPUE, breaks = 100)
