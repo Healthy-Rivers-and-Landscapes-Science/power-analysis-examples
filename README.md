@@ -4,7 +4,7 @@ Reproducible workflows for power analysis examples in the HRL Science Plan
 ## Hypotheses:
 [HS3](https://github.com/Healthy-Rivers-and-Landscapes-Science/power-analysis-examples/tree/main/HS3): The density of salmonid redds will increase in habitat enhancement areas compared to proximate, non-enhanced areas.
 
-[HBypassFP2](https://github.com/Healthy-Rivers-and-Landscapes-Science/power-analysis-examples/tree/main/HBypassFP2): Densities of beneficial zooplankton and macroinvertebrates for juvenile salmon will increase in seasonally flooded agricultural land compared to riverine habitats and will also increase in proximate, suitable riverine habitats after flooded agricultural fields are drained. 
+[HFFP3](https://github.com/Healthy-Rivers-and-Landscapes-Science/power-analysis-examples/tree/main/HBypassFP2): Densities of beneficial zooplankton and macroinvertebrates for juvenile salmon will increase in seasonally flooded agricultural land compared to riverine habitats and will also increase in proximate, suitable riverine habitats after flooded agricultural fields are drained. 
 
 [HTW3](https://github.com/Healthy-Rivers-and-Landscapes-Science/power-analysis-examples/tree/main/HTW3): Invertebrate food densities representing beneficial taxa for native fish species diets will increase at restored tidal wetland sites and within their tidal footprints.
 
