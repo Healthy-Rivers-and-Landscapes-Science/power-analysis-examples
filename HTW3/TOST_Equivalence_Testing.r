@@ -29,31 +29,31 @@ library(TOSTER)
 # difference between the mean restored and reference CPUE after construction
 fin_dat %>%
   group_by(Location, test) %>%
-  summarise(mean(CPUE)
+  summarise(mean(log(CPUE+1), na.rm = TRUE)
   )
 
-#Ryer - Tule Red = -1332
-410-1742
+#Ryer - Tule Red = -1.72
+2.84 -4.56
 
-#Browns - Winter = -600
-370-970
+#Browns - Winter = -0.44
+4.25 - 4.69
 
-#Webb - Decker = 311
-692-381
+#Webb - Decker = -0.04
+3.90 -3.94
 
 # sigma
-# exoected standard deviation
+# expected standard deviation
 #standard deviate of all sites
-sd(fin_dat$CPUE) #1272.856
+sd(log(fin_dat$CPUE + 1), na.rm = TRUE) #2.165774
 
 # desired power = 0.08
 # alpha = 0.05
 
 
 power_result <- power_t_TOST(
-  delta = -600, # True difference in mean between restored and reference post
-  sd = 1272.856, # Full data set SD restored and reference
-  eqb = 1272.856     , # the margin that you would consider restored and reference post are equivalent = +/- xx CPUE (e.g., within one SD)
+  delta = -0.04, # True difference in mean between restored and reference post
+  sd = 2.165774, # Full data set SD restored and reference
+  eqb = (3*2.165774), # the margin that you would consider restored and reference post are equivalent = +/- xx CPUE (e.g., within one SD)
   power = 0.80,
   alpha = 0.05,
   #low_eqbound = low_eqbound_d,
