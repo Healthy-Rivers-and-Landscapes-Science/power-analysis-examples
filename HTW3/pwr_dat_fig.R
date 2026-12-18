@@ -1,7 +1,7 @@
 # run get_data_wtih_zeros.R to produce fin_dat
 # library
 library(ggplot2)
-library(ggsignif)
+library(ggsignif) b
 library(patchwork)
 library(tidyverse)
 
@@ -31,19 +31,13 @@ fin_dat %>%
   summarise(
     min_date = min(Date),
     max_date = max(Date),
-    sample_size = n(),
-    mean(CPUE),
-    sd(CPUE),
-    median(CPUE)
+    sample_size = length(unique(SampleID_frp)),
+    mean(log(CPUE+1), na.rm = TRUE),
+    sd(log(CPUE+1), na.rm = TRUE)
   )
 
-sd(fin_dat$CPUE) # 1272.856
 
 # plot
-RI_TR <- subset(fin_dat, Location == c("Ryer Island", "Tule Red"))
-BI_WI <- subset(fin_dat, Location == c("Browns Island", "Winter Island"))
-WI_DI <- subset(fin_dat, Location == c("Webb Tract Islands and Berms", "Decker Island"))
-
 RI <- subset(fin_dat, Location == "Ryer Island")
 TR <- subset(fin_dat, Location == "Tule Red")
 BI <- subset(fin_dat, Location == "Browns Island")
@@ -81,7 +75,7 @@ p2 <- ggplot(BI_WI, aes(x = Location, y = CPUE, fill = Location)) +
   theme(axis.title.x = element_blank())+
   labs( y = "log(CPUE)")
 
-p3 <- ggplot(WI_DI, aes(x = fct_relevel(Location, "Webb Tract Islands and Berms", "Decker Island"), y = CPUE, fill = Location)) +
+p3 <- ggplot(WT_DI, aes(x = fct_relevel(Location, "Webb Tract Islands and Berms", "Decker Island"), y = CPUE, fill = Location)) +
   geom_boxplot() +
   facet_grid( ~factor(test, levels = c("before", "after"))) +
   scale_y_log10()+
